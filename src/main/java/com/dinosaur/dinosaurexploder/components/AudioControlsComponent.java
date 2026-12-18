@@ -38,7 +38,7 @@ public class AudioControlsComponent {
 
       @Override
       void updateVolume(Settings settings, double volume) {
-        AudioManager.getInstance().setVolume(volume);
+        new Thread(() -> AudioManager.getInstance().setVolume(volume)).start();
         settings.setVolume(volume);
       }
     },
@@ -50,7 +50,7 @@ public class AudioControlsComponent {
 
       @Override
       void updateVolume(Settings settings, double volume) {
-        AudioManager.getInstance().setSfxVolume(volume);
+        new Thread(() -> AudioManager.getInstance().setSfxVolume(volume)).start();
         settings.setSfxVolume(volume);
       }
     };
@@ -168,15 +168,14 @@ public class AudioControlsComponent {
       Slider slider, Label label, VolumeType type, Settings settings) {
     slider
         .valueProperty()
-        .addListener(
-            (observable, oldValue, newValue) -> {
-              double volume = newValue.doubleValue();
+        .addListener((observable, oldValue, newValue) -> {
+          double volume = newValue.doubleValue();
 
-              type.updateVolume(settings, volume);
+          type.updateVolume(settings, volume);
 
-              SettingsProvider.saveSettings(settings);
+          SettingsProvider.saveSettings(settings);
 
-              label.setText(String.format(LABEL_FORMAT, volume * 100));
-            });
+          label.setText(String.format(LABEL_FORMAT, volume * 100));
+        });
   }
 }
