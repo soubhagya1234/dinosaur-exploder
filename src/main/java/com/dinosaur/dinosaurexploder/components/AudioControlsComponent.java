@@ -38,7 +38,7 @@ public class AudioControlsComponent {
 
       @Override
       void updateVolume(Settings settings, double volume) {
-        AudioManager.getInstance().setVolume(volume);
+        new Thread(() -> AudioManager.getInstance().setVolume(volume)).start();
         settings.setVolume(volume);
       }
     },
@@ -50,7 +50,7 @@ public class AudioControlsComponent {
 
       @Override
       void updateVolume(Settings settings, double volume) {
-        AudioManager.getInstance().setSfxVolume(volume);
+        new Thread(() -> AudioManager.getInstance().setSfxVolume(volume)).start();
         settings.setSfxVolume(volume);
       }
     };
